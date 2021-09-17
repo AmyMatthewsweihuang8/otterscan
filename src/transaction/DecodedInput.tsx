@@ -7,12 +7,14 @@ type DecodedInputProps = {
 
 const DecodedInput: React.FC<DecodedInputProps> = ({ txDesc }) => (
   <table className="border rounded">
-    <thead className="grid grid-cols-12 text-left gap-x-1 py-2 bg-gray-100">
-      <th className="col-span-3 pl-1">
-        param <span className="text-gray-400 text-xs">(index)</span>
-      </th>
-      <th className="col-span-1">type</th>
-      <th className="col-span-8 pr-1">value</th>
+    <thead>
+      <tr className="grid grid-cols-12 text-left gap-x-1 py-2 bg-gray-100">
+        <th className="col-span-3 pl-1">
+          param <span className="text-gray-400 text-xs">(index)</span>
+        </th>
+        <th className="col-span-1">type</th>
+        <th className="col-span-8 pr-1">value</th>
+      </tr>
     </thead>
     <tbody className="divide-y">
       {txDesc.args.map((r, i) => (
