@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, memo } from "react";
 import ContentLoader from "react-content-loader";
 import SlotLink from "../components/SlotLink";
 import SlotTimestamp from "./SlotTimestamp";
@@ -16,7 +16,7 @@ const LoadingSlotItem: FC<LoadingSlotItemProps> = ({ slotNumber }) => {
 
   return (
     <div className="grid grid-cols-12 gap-x-1 items-baseline text-sm border-t border-gray-200 hover:bg-skin-table-hover px-2 py-3">
-      <SlotLink slotNumber={slotNumber} />
+      <SlotLink slotNumber={slotNumber} scheduled />
       <div>
         <ContentLoader viewBox="0 0 30 4">
           <rect x="0" y="0" rx="1" ry="1" width="30" height="4" />
@@ -38,4 +38,4 @@ const LoadingSlotItem: FC<LoadingSlotItemProps> = ({ slotNumber }) => {
   );
 };
 
-export default LoadingSlotItem;
+export default memo(LoadingSlotItem);
