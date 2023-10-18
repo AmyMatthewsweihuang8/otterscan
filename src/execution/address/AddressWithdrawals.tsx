@@ -9,6 +9,7 @@ import { usePageNumber } from "../../ots2/useUIHooks";
 import { AddressAwareComponentProps } from "../types";
 import { PAGE_SIZE } from "../../params";
 import StandardTHead from "../../components/StandardTHead";
+import { usePageTitle } from "../../useTitle";
 import WithdrawalItem, { WithdrawalItemProps } from "./WithdrawalItem";
 
 const withdrawalSearchHeader = (
@@ -55,8 +56,7 @@ const AddressWithdrawalsResults: FC<AddressAwareComponentProps> = ({
     [results]
   );
 
-  // TODO: Update to use `usePageTitle` once #1281 is merged
-  document.title = `Withdrawals to ${address} | Otterscan`;
+  usePageTitle(`Withdrawals | ${address}`);
 
   return (
     <GenericTransactionSearchResult
